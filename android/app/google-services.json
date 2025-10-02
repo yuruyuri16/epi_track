@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "121310751508",
+    "project_id": "epi-track",
+    "storage_bucket": "epi-track.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:121310751508:android:e9b180c86e8528d0e6f001",
+        "android_client_info": {
+          "package_name": "com.yuruyuri16.apps.epi_track"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyvZivES2_NYEyaiNCjpYh-hGAeXmbQeg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

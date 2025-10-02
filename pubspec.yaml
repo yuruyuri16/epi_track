@@ -1,0 +1,65 @@
+name: epi_track
+description: A Very Good Project created by Very Good CLI.
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  app_ui:
+    path: packages/app_ui
+  authentication_repository:
+    path: packages/authentication_repository
+  bloc: ^9.0.1
+  cloud_functions: ^6.0.2
+  epi_track_client:
+    path: packages/epi_track_client
+  epi_track_repository:
+    path: packages/epi_track_repository
+  firebase_auth: ^6.1.0
+  firebase_authentication_client:
+    path: packages/authentication_client/firebase_authentication_client
+  firebase_core: ^4.1.1
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_localizations:
+    sdk: flutter
+  form_inputs:
+    path: packages/form_inputs
+  freezed_annotation: ^3.1.0
+  geolocator_client:
+    path: packages/geolocator_client
+  geolocator_repository:
+    path: packages/geolocator_repository
+  go_router: ^16.2.4
+  intl: ^0.20.2
+  user_repository:
+    path: packages/user_repository
+
+dev_dependencies:
+  bloc_lint: ^0.3.2
+  bloc_test: ^10.0.0
+  build_runner: ^2.7.1
+  flutter_test:
+    sdk: flutter
+  freezed: ^3.2.3
+  mocktail: ^1.0.4
+  very_good_analysis: ^10.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+workspace:
+  - packages/app_ui
+  - packages/authentication_repository
+  - packages/authentication_client/authentication_client
+  - packages/authentication_client/firebase_authentication_client
+  - packages/epi_track_client
+  - packages/epi_track_repository
+  - packages/form_inputs
+  - packages/geolocator_client
+  - packages/geolocator_repository
+  - packages/user_repository
