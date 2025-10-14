@@ -12,7 +12,7 @@ dependencies:
   authentication_repository:
     path: packages/authentication_repository
   bloc: ^9.0.1
-  cloud_functions: ^6.0.2
+  cloud_functions: ^6.0.3
   epi_track_client:
     path: packages/epi_track_client
   epi_track_repository:
