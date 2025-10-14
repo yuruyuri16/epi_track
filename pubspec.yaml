@@ -17,7 +17,7 @@ dependencies:
     path: packages/epi_track_client
   epi_track_repository:
     path: packages/epi_track_repository
-  firebase_auth: ^6.1.0
+  firebase_auth: ^6.1.1
   firebase_authentication_client:
     path: packages/authentication_client/firebase_authentication_client
   firebase_core: ^4.1.1
