@@ -11,7 +11,7 @@ dependencies:
     path: packages/app_ui
   authentication_repository:
     path: packages/authentication_repository
-  bloc: ^9.0.1
+  bloc: ^9.1.0
   cloud_functions: ^6.0.2
   epi_track_client:
     path: packages/epi_track_client
