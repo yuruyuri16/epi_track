@@ -20,7 +20,7 @@ class AppRouter {
   GoRouter _routes(AppBloc appBloc) {
     return GoRouter(
       debugLogDiagnostics: kDebugMode,
-      initialLocation: SplashPage.path,
+      // initialLocation: SplashPage.path,
       refreshListenable: GoRouterRefreshStream(appBloc.stream),
       routes: [
         AppRoute(

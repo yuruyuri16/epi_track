@@ -30,12 +30,35 @@ class AddCaseView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add Case'),
-      ),
-      body: const SingleChildScrollView(
-        child: AddCaseForm(),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AddCaseBloc, AddCaseState>(
+          listener: (context, state) {
+            if (state.status == AddCaseStatus.failure) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('There was an error adding the case'),
+                ),
+              );
+            }
+            if (state.status == AddCaseStatus.success) {
+              Navigator.of(context).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Case added successfully'),
+                ),
+              );
+            }
+          },
+        ),
+      ],
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Add Case'),
+        ),
+        body: const SingleChildScrollView(
+          child: AddCaseForm(),
+        ),
       ),
     );
   }
@@ -47,7 +70,10 @@ class AddCaseForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.md,
+      ),
       child: Column(
         spacing: AppSpacing.sm,
         children: [

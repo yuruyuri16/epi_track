@@ -11,13 +11,14 @@ dependencies:
     path: packages/app_ui
   authentication_repository:
     path: packages/authentication_repository
-  bloc: ^9.0.1
-  cloud_functions: ^6.0.2
+  bloc: ^9.1.0
+  cloud_firestore: ^6.0.3
+  cloud_functions: ^6.0.3
   epi_track_client:
     path: packages/epi_track_client
   epi_track_repository:
     path: packages/epi_track_repository
-  firebase_auth: ^6.1.0
+  firebase_auth: ^6.1.1
   firebase_authentication_client:
     path: packages/authentication_client/firebase_authentication_client
   firebase_core: ^4.1.1
@@ -33,13 +34,13 @@ dependencies:
     path: packages/geolocator_client
   geolocator_repository:
     path: packages/geolocator_repository
-  go_router: ^16.2.4
+  go_router: ^16.3.0
   intl: ^0.20.2
   user_repository:
     path: packages/user_repository
 
 dev_dependencies:
-  bloc_lint: ^0.3.2
+  bloc_lint: ^0.3.3
   bloc_test: ^10.0.0
   build_runner: ^2.7.1
   flutter_test:

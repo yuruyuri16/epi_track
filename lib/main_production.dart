@@ -5,14 +5,14 @@ void main() {
   bootstrap(
     (
       authenticationRepository,
+      epiTrackRepository,
       geolocatorRepository,
       userRepository,
-      epiTrackRepository,
     ) => App(
       authenticationRepository: authenticationRepository,
+      epiTrackRepository: epiTrackRepository,
       geolocatorRepository: geolocatorRepository,
       userRepository: userRepository,
-      epiTrackRepository: epiTrackRepository,
     ),
   );
 }

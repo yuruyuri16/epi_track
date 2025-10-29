@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:authentication_repository/authentication_repository.dart';
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:epi_track/firebase_options.dart';
 import 'package:epi_track_client/epi_track_client.dart';
@@ -34,9 +35,9 @@ class AppBlocObserver extends BlocObserver {
 Future<void> bootstrap(
   FutureOr<Widget> Function(
     AuthenticationRepository authenticationRepository,
+    EpiTrackRepository epiTrackRepository,
     GeolocatorRepository geolocatorRepository,
     UserRepository userRepository,
-    EpiTrackRepository epiTrackRepository,
   )
   builder,
 ) async {
@@ -50,10 +51,13 @@ Future<void> bootstrap(
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  FirebaseFunctions.instance.useFunctionsEmulator('localhost', 5001);
+
   // Add cross-flavor configuration here
 
   final auth = FirebaseAuth.instance;
   final functions = FirebaseFunctions.instance;
+  final firestore = FirebaseFirestore.instance;
 
   final authenticationClient = FirebaseAuthenticationClient(
     auth: auth,
@@ -67,7 +71,7 @@ Future<void> bootstrap(
     geolocatorClient: geolocatorClient,
   );
 
-  const userRepository = UserRepository();
+  final userRepository = UserRepository(firestore: firestore);
 
   final epiTrackClient = EpiTrackClient(functions: functions);
   final epiTrackRepository = EpiTrackRepository(client: epiTrackClient);
@@ -75,9 +79,9 @@ Future<void> bootstrap(
   runApp(
     await builder(
       authenticationRepository,
+      epiTrackRepository,
       geolocatorRepository,
       userRepository,
-      epiTrackRepository,
     ),
   );
 }

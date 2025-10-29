@@ -66,7 +66,12 @@ class AddCaseBloc extends Bloc<AddCaseEvent, AddCaseState> {
       );
       emit(state.copyWith(status: AddCaseStatus.success));
     } on Exception catch (error, stackTrace) {
-      emit(state.copyWith(status: AddCaseStatus.failure));
+      emit(
+        state.copyWith(
+          error: error.toString(),
+          status: AddCaseStatus.failure,
+        ),
+      );
       addError(error, stackTrace);
     }
   }
