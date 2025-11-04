@@ -21,7 +21,7 @@ dependencies:
   firebase_auth: ^6.1.1
   firebase_authentication_client:
     path: packages/authentication_client/firebase_authentication_client
-  firebase_core: ^4.1.1
+  firebase_core: ^4.2.1
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
